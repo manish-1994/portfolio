@@ -1,0 +1,161 @@
+﻿{% extends "base.html" %}
+
+{% block content %}
+<div class="bg-shape bg-shape-1"></div>
+<div class="bg-shape bg-shape-2"></div>
+
+<header class="site-header">
+  <a href="#home" class="logo">{{ portfolio.name }}</a>
+  <nav class="site-nav" aria-label="Main">
+    <a href="#about">Profile</a>
+    <a href="#skills">Capabilities</a>
+    <a href="#workflow">Workflow</a>
+    <a href="#impact">Impact</a>
+    <a href="#career">Career</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+  <section id="home" class="hero section reveal">
+    <div>
+      <p class="eyebrow">{{ portfolio.role }}</p>
+      <h1>{{ portfolio.headline }}</h1>
+      <p class="hero-copy">{{ portfolio.intro }}</p>
+      <p class="availability">{{ portfolio.availability }}</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#contact">Schedule a Conversation</a>
+        <a class="btn btn-ghost" href="{{ url_for('static', filename=portfolio.contact.resume_url) }}" target="_blank" rel="noreferrer">Download Resume</a>
+      </div>
+    </div>
+
+    <aside class="profile-card" aria-label="Quick profile details">
+      <h2>Quick Profile</h2>
+      <dl>
+        <div>
+          <dt>Email</dt>
+          <dd><a href="mailto:{{ portfolio.contact.email }}">{{ portfolio.contact.email }}</a></dd>
+        </div>
+        <div>
+          <dt>Phone</dt>
+          <dd>{{ portfolio.contact.phone }}</dd>
+        </div>
+        <div>
+          <dt>Location</dt>
+          <dd>{{ portfolio.contact.location }}</dd>
+        </div>
+        <div>
+          <dt>Primary Domain</dt>
+          <dd>US Staffing Operations</dd>
+        </div>
+      </dl>
+    </aside>
+
+    <ul class="hero-stats" aria-label="Professional statistics">
+      {% for stat in portfolio.stats %}
+      <li><strong>{{ stat.value }}</strong><span>{{ stat.label }}</span></li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  <section id="about" class="section about reveal">
+    <div>
+      <h2>Professional Profile</h2>
+      <p>{{ portfolio.about }}</p>
+      <ul class="text-list">
+        {% for item in portfolio.highlights %}
+        <li>{{ item }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+    <div class="about-card">
+      <h3>Platforms and Systems</h3>
+      <div class="chips" role="list" aria-label="Tools">
+        {% for tool in portfolio.tools %}
+        <span class="chip" role="listitem">{{ tool }}</span>
+        {% endfor %}
+      </div>
+      <h3>Languages</h3>
+      <div class="chips" role="list" aria-label="Languages">
+        {% for language in portfolio.languages %}
+        <span class="chip" role="listitem">{{ language }}</span>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <section id="skills" class="section reveal">
+    <h2>Core Capabilities</h2>
+    <div class="skills-grid">
+      {% for skill in portfolio.skills %}
+      <article class="skill-card">
+        <h3>{{ skill.title }}</h3>
+        <p>{{ skill.description }}</p>
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section id="workflow" class="section reveal">
+    <div class="section-head">
+      <h2>Operating Workflow</h2>
+      <p>Structured execution model used to keep hiring processes stable and predictable.</p>
+    </div>
+    <div class="workflow-grid">
+      {% for item in portfolio.workflow %}
+      <article class="workflow-card">
+        <p class="step">{{ item.step }}</p>
+        <h3>{{ item.title }}</h3>
+        <p>{{ item.description }}</p>
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section id="impact" class="section reveal">
+    <div class="section-head">
+      <h2>Operational Impact</h2>
+      <p>Key contribution areas across recruitment lifecycle support.</p>
+    </div>
+    <div class="projects-grid">
+      {% for item in portfolio.impact %}
+      <article class="project-card tilt">
+        <p class="tag">{{ item.type }}</p>
+        <h3>{{ item.title }}</h3>
+        <p>{{ item.description }}</p>
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section id="career" class="section timeline reveal">
+    <h2>Career Timeline</h2>
+    <div class="timeline-list">
+      {% for item in portfolio.timeline %}
+      <article>
+        <span>{{ item.period }}</span>
+        <h3>{{ item.title }}</h3>
+        <p>{{ item.description }}</p>
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section id="contact" class="section contact reveal">
+    <h2>Let's Connect</h2>
+    <p>Open to recruitment coordination and staffing operations opportunities.</p>
+    <p class="contact-meta">{{ portfolio.contact.phone }} | {{ portfolio.contact.location }}</p>
+    <div class="contact-links">
+      <a class="btn btn-primary" href="mailto:{{ portfolio.contact.email }}">{{ portfolio.contact.email }}</a>
+      {% if portfolio.contact.linkedin != "#" %}
+      <a class="btn btn-ghost" href="{{ portfolio.contact.linkedin }}" target="_blank" rel="noreferrer">LinkedIn Profile</a>
+      {% endif %}
+      <a class="btn btn-ghost" href="{{ url_for('static', filename=portfolio.contact.resume_url) }}" target="_blank" rel="noreferrer">View Resume</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p>© <span id="year"></span> {{ portfolio.name }}. Recruitment Operations Portfolio.</p>
+</footer>
+{% endblock %}
