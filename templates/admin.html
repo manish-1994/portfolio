@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block content %}
+<main class="section" style="max-width: 980px; margin: 2rem auto; padding: 0 1rem;">
+  <h1>Admin: Resume Content</h1>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <div style="display: grid; gap: 0.6rem; margin: 1rem 0;">
+        {% for category, message in messages %}
+        <p style="margin:0; padding:0.75rem 1rem; border-radius:10px; background: {% if category == 'success' %}#143d28{% else %}#4a1f1f{% endif %}; color:#fff;">{{ message }}</p>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+
+  {% if not logged_in %}
+    <section style="background: rgba(255,255,255,0.04); padding: 1rem; border-radius: 12px;">
+      <h2 style="margin-top:0;">Admin Login</h2>
+      <form method="post" style="display:grid; gap:0.75rem; max-width: 420px;">
+        <input type="hidden" name="action" value="login" />
+        <label for="password">Password</label>
+        <input id="password" type="password" name="password" required style="padding:0.7rem; border-radius:8px; border:1px solid #555;" />
+        <button type="submit" class="btn btn-primary" style="width:max-content;">Login</button>
+      </form>
+    </section>
+  {% else %}
+    <div style="display:flex; gap: 0.75rem; margin: 1rem 0 1.5rem; flex-wrap: wrap;">
+      <a class="btn btn-ghost" href="{{ url_for('home') }}" target="_blank" rel="noreferrer">Open Website</a>
+      <form method="post" action="{{ url_for('admin_logout') }}">
+        <button type="submit" class="btn btn-ghost">Logout</button>
+      </form>
+    </div>
+
+    <section style="background: rgba(255,255,255,0.04); padding: 1rem; border-radius: 12px; margin-bottom: 1rem;">
+      <h2 style="margin-top:0;">Upload Resume PDF</h2>
+      <form method="post" enctype="multipart/form-data" style="display:grid; gap:0.75rem; max-width: 520px;">
+        <input type="hidden" name="action" value="upload_resume" />
+        <input type="file" name="resume_file" accept=".pdf" required />
+        <button type="submit" class="btn btn-primary" style="width:max-content;">Upload Resume</button>
+      </form>
+    </section>
+
+    <section style="background: rgba(255,255,255,0.04); padding: 1rem; border-radius: 12px;">
+      <h2 style="margin-top:0;">Edit Resume Content (JSON)</h2>
+      <p style="opacity:0.85;">Edit the JSON below and save. Home page sections update from this data.</p>
+      <form method="post" style="display:grid; gap:0.75rem;">
+        <input type="hidden" name="action" value="save_content" />
+        <textarea name="portfolio_json" rows="30" required style="width:100%; padding:0.75rem; border-radius:8px; border:1px solid #555; font-family: Consolas, Monaco, monospace;">{{ portfolio_json }}</textarea>
+        <button type="submit" class="btn btn-primary" style="width:max-content;">Save Content</button>
+      </form>
+    </section>
+  {% endif %}
+</main>
+{% endblock %}

@@ -387,6 +387,23 @@ main {
   color: var(--muted);
 }
 
+.ghost-admin-trigger {
+  position: fixed;
+  right: 10px;
+  bottom: 10px;
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  opacity: 0.025;
+  background: #fff;
+  z-index: 5;
+}
+
+.ghost-admin-trigger:hover,
+.ghost-admin-trigger:focus-visible {
+  opacity: 0.18;
+}
+
 .reveal {
   opacity: 0;
   transform: translateY(18px);
