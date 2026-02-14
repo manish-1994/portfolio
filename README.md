@@ -25,3 +25,9 @@ Open `http://127.0.0.1:5000` in your browser.
 ## Customize
 
 Update your profile content, project links, and contact details directly in `app.py`.
+
+## Free Hosting
+
+Use PythonAnywhere free hosting with the deployment guide in:
+
+- `DEPLOY_PYTHONANYWHERE.md`
